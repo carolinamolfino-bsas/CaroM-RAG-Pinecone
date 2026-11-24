@@ -1,0 +1,118 @@
+{
+  "path-params": {
+    "titulo": "Parámetros de Path",
+    "etiquetas": [
+      "path",
+      "tipos",
+      "enum"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/path-params/"
+  },
+  "query-params": {
+    "titulo": "Parámetros de Query",
+    "etiquetas": [
+      "query",
+      "opcionales"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/query-params/"
+  },
+  "query-params-str-validations": {
+    "titulo": "Parámetros de Query y Validaciones de String",
+    "etiquetas": [
+      "query",
+      "validacion",
+      "annotated"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/query-params-str-validations/"
+  },
+  "body": {
+    "titulo": "Request Body",
+    "etiquetas": [
+      "request-body",
+      "pydantic"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/body/"
+  },
+  "body-nested-models": {
+    "titulo": "Cuerpo - Modelos Anidados",
+    "etiquetas": [
+      "pydantic",
+      "modelos"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/body-nested-models/"
+  },
+  "response-model": {
+    "titulo": "Modelo de Response - Tipo de Retorno",
+    "etiquetas": [
+      "response_model",
+      "filtrado"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/response-model/"
+  },
+  "response-status-code": {
+    "titulo": "Código de Estado del Response",
+    "etiquetas": [
+      "http",
+      "status"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/response-status-code/"
+  },
+  "handling-errors": {
+    "titulo": "Manejo de Errores",
+    "etiquetas": [
+      "HTTPException",
+      "excepciones"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/handling-errors/"
+  },
+  "dependencies": {
+    "titulo": "Dependencias",
+    "etiquetas": [
+      "Depends",
+      "inyeccion"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/dependencies/"
+  },
+  "security": {
+    "titulo": "Seguridad",
+    "etiquetas": [
+      "OAuth2",
+      "OpenID",
+      "autenticacion"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/security/"
+  },
+  "background-tasks": {
+    "titulo": "Tareas en Segundo Plano",
+    "etiquetas": [
+      "BackgroundTasks",
+      "asincronia"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/background-tasks/"
+  },
+  "middleware": {
+    "titulo": "Middleware",
+    "etiquetas": [
+      "middleware",
+      "request"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/middleware/"
+  },
+  "cors": {
+    "titulo": "CORS (Cross-Origin Resource Sharing)",
+    "etiquetas": [
+      "CORS",
+      "CORSMiddleware",
+      "origenes"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/cors/"
+  },
+  "testing": {
+    "titulo": "Pruebas",
+    "etiquetas": [
+      "TestClient",
+      "pytest"
+    ],
+    "origen": "https://fastapi.tiangolo.com/es/tutorial/testing/"
+  }
+}

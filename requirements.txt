@@ -1,0 +1,23 @@
+# Repo autocontenido: no depende de las entregas anteriores.
+# Rangos acotados: aceptan mejoras menores, no versiones mayores que rompan la API.
+
+# Pinecone (base vectorial en la nube) + integración con LangChain
+pinecone>=7.3,<8
+langchain-pinecone>=0.2.13,<0.3
+
+# LangChain: núcleo, splitter, EnsembleRetriever (langchain-classic) y BM25Retriever (community)
+langchain-core>=1.7,<2
+langchain-text-splitters>=1.1,<2
+langchain-classic>=1.1,<2
+langchain-community>=0.4,<0.5
+rank-bm25>=0.2.2,<0.3
+
+# Proveedores de embeddings opcionales (Ollama local u OpenAI)
+langchain-ollama>=1.1,<2
+langchain-openai>=1.7,<2
+
+# Lectura de PDF, conteo de tokens y utilidades
+pypdf>=6,<7
+tiktoken>=0.12,<1
+pydantic>=2.11,<3
+python-dotenv>=1.0,<2

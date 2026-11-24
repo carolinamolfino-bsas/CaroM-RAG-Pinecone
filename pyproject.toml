@@ -1,0 +1,32 @@
+# Configuración de herramientas (el proyecto se instala con requirements.txt).
+[project]
+name = "carom-rag-pinecone"
+version = "1.0.0"
+description = "CaroM - Pre-entrega 4: Sistema RAG escalable en la nube con Pinecone (híbrido BM25 + vectorial)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = [
+    # langchain-community está en retirada; BM25Retriever todavía vive ahí (ver README).
+    "ignore:.*langchain-community.*:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "ASYNC"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["config", "errores", "evaluate", "ingest", "retriever", "setup_index", "tests"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["config.py", "errores.py", "setup_index.py", "ingest.py", "retriever.py", "evaluate.py"]
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

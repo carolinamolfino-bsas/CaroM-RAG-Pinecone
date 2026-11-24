@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8,<10
+ruff>=0.15,<1
+mypy>=2,<3
+# Sólo para regenerar el dataset (scripts/preparar_dataset.py)
+reportlab>=4,<6

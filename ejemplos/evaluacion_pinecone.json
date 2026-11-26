@@ -1,0 +1,635 @@
+{
+  "fecha": "2026-11-26T19:11:55",
+  "indice": "carom-rag-fastapi",
+  "namespace": "fastapi-es",
+  "embeddings": "pinecone:llama-text-embed-v2",
+  "chunking": "600/80",
+  "peso_bm25": 0.5,
+  "k": 5,
+  "casos": 12,
+  "resumen": {
+    "hibrido": {
+      "precision@k": 0.65,
+      "recall@k": 1.0,
+      "mrr": 0.882,
+      "techo_precision@k": 0.833,
+      "precision_relativa": 0.78
+    },
+    "bm25": {
+      "precision@k": 0.467,
+      "recall@k": 1.0,
+      "mrr": 0.896,
+      "techo_precision@k": 0.833,
+      "precision_relativa": 0.56
+    },
+    "vectorial": {
+      "precision@k": 0.65,
+      "recall@k": 0.917,
+      "mrr": 0.917,
+      "techo_precision@k": 0.833,
+      "precision_relativa": 0.78
+    }
+  },
+  "por_tipo": {
+    "parafrasis": {
+      "hibrido": {
+        "precision@k": 0.533,
+        "recall@k": 1.0,
+        "mrr": 0.764,
+        "techo_precision@k": 0.8,
+        "precision_relativa": 0.667
+      },
+      "bm25": {
+        "precision@k": 0.267,
+        "recall@k": 1.0,
+        "mrr": 0.792,
+        "techo_precision@k": 0.8,
+        "precision_relativa": 0.333
+      },
+      "vectorial": {
+        "precision@k": 0.467,
+        "recall@k": 0.833,
+        "mrr": 0.833,
+        "techo_precision@k": 0.8,
+        "precision_relativa": 0.583
+      }
+    },
+    "termino_exacto": {
+      "hibrido": {
+        "precision@k": 0.767,
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "techo_precision@k": 0.867,
+        "precision_relativa": 0.885
+      },
+      "bm25": {
+        "precision@k": 0.667,
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "techo_precision@k": 0.867,
+        "precision_relativa": 0.769
+      },
+      "vectorial": {
+        "precision@k": 0.833,
+        "recall@k": 1.0,
+        "mrr": 1.0,
+        "techo_precision@k": 0.867,
+        "precision_relativa": 0.962
+      }
+    }
+  },
+  "detalle": [
+    {
+      "pregunta": "¿Para qué sirve response_model_exclude_unset?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "response-model"
+      ],
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#12",
+          "response-model#10",
+          "response-model#11",
+          "response-model#2",
+          "response-model#1"
+        ]
+      },
+      "bm25": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#12",
+          "response-model#10",
+          "response-model#11",
+          "response-model#2",
+          "response-model#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#12",
+          "response-model#10",
+          "response-model#11",
+          "response-model#9",
+          "response-model#2"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo se usa TestClient para probar la API con pytest?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "testing"
+      ],
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "testing#0",
+          "testing#2",
+          "body#0",
+          "body#2",
+          "path-params#1"
+        ]
+      },
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "testing#0",
+          "testing#2",
+          "path-params#5",
+          "body#0",
+          "body#2"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "testing#2",
+          "testing#0",
+          "testing#1",
+          "body#0",
+          "handling-errors#1"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Qué hace CORSMiddleware y para qué sirve allow_origins?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "cors"
+      ],
+      "hibrido": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "cors#1",
+          "cors#2",
+          "cors#4",
+          "middleware#1",
+          "security#1"
+        ]
+      },
+      "bm25": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "cors#1",
+          "cors#2",
+          "query-params-str-validations#2",
+          "cors#4",
+          "security#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "cors#1",
+          "cors#0",
+          "cors#2",
+          "cors#3",
+          "cors#4"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo lanzo una HTTPException con headers personalizados?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "handling-errors"
+      ],
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "handling-errors#2",
+          "handling-errors#1",
+          "handling-errors#6",
+          "handling-errors#3",
+          "handling-errors#5"
+        ]
+      },
+      "bm25": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "handling-errors#2",
+          "handling-errors#6",
+          "handling-errors#1",
+          "handling-errors#3",
+          "cors#3"
+        ]
+      },
+      "vectorial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "handling-errors#2",
+          "handling-errors#1",
+          "handling-errors#3",
+          "handling-errors#6",
+          "handling-errors#5"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo agrego Query dentro de Annotated para limitar max_length?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "query-params-str-validations"
+      ],
+      "hibrido": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "query-params-str-validations#1",
+          "query-params-str-validations#2",
+          "query-params-str-validations#0",
+          "query-params-str-validations#3",
+          "query-params-str-validations#5"
+        ]
+      },
+      "bm25": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "query-params-str-validations#1",
+          "query-params-str-validations#2",
+          "query-params-str-validations#10",
+          "query-params-str-validations#5",
+          "dependencies#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "query-params-str-validations#1",
+          "query-params-str-validations#2",
+          "query-params-str-validations#0",
+          "query-params-str-validations#3",
+          "query-params-str-validations#9"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo envío un correo después de devolver la respuesta, sin hacer esperar al cliente?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "background-tasks"
+      ],
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "background-tasks#0",
+          "background-tasks#1",
+          "handling-errors#1",
+          "middleware#1",
+          "response-model#0"
+        ]
+      },
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "background-tasks#0",
+          "response-status-code#1",
+          "handling-errors#1",
+          "background-tasks#1",
+          "middleware#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "background-tasks#0",
+          "response-model#3",
+          "background-tasks#1",
+          "background-tasks#2",
+          "response-model#2"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo permito que una página web alojada en otro dominio consuma mi API?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "cors"
+      ],
+      "hibrido": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "cors#0",
+          "cors#1",
+          "cors#4",
+          "cors#2",
+          "body-nested-models#3"
+        ]
+      },
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 0.5,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "body-nested-models#3",
+          "cors#0",
+          "body#1",
+          "response-status-code#1",
+          "dependencies#4"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "cors#1",
+          "cors#0",
+          "cors#4",
+          "security#1",
+          "handling-errors#0"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo evito que la contraseña del usuario aparezca en los datos que devuelve el endpoint?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "response-model"
+      ],
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#3",
+          "security#0",
+          "response-model#12",
+          "path-params#2",
+          "security#1"
+        ]
+      },
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#3",
+          "security#0",
+          "path-params#2",
+          "middleware#0",
+          "path-params#4"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "response-model#3",
+          "response-model#12",
+          "security#1",
+          "cors#1",
+          "response-model#4"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo reutilizo la misma lógica en varios endpoints sin repetir código?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "dependencies"
+      ],
+      "hibrido": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "dependencies#0",
+          "dependencies#5",
+          "testing#1",
+          "dependencies#2",
+          "dependencies#3"
+        ]
+      },
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "dependencies#0",
+          "testing#1",
+          "security#1",
+          "path-params#2",
+          "dependencies#5"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 1.0,
+        "recuperados": [
+          "dependencies#3",
+          "dependencies#2",
+          "handling-errors#7",
+          "dependencies#5",
+          "response-model#3"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo indico que la operación creó un registro nuevo?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "response-status-code"
+      ],
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 0.25,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "dependencies#2",
+          "dependencies#4",
+          "background-tasks#0",
+          "response-status-code#2",
+          "response-status-code#1"
+        ]
+      },
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "response-status-code#1",
+          "testing#1",
+          "dependencies#2",
+          "handling-errors#0",
+          "background-tasks#0"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "rr": 0.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "dependencies#4",
+          "dependencies#1",
+          "dependencies#5",
+          "response-model#3",
+          "background-tasks#0"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Cómo mido cuánto tarda en procesarse cada request y lo agrego en un header?",
+      "tipo": "parafrasis",
+      "esperado": [
+        "middleware"
+      ],
+      "hibrido": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 0.3333333333333333,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "cors#3",
+          "cors#2",
+          "middleware#1",
+          "middleware#0",
+          "dependencies#1"
+        ]
+      },
+      "bm25": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "rr": 0.25,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "cors#3",
+          "dependencies#1",
+          "cors#2",
+          "middleware#0",
+          "security#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "middleware#1",
+          "cors#2",
+          "middleware#0",
+          "cors#3",
+          "background-tasks#1"
+        ]
+      }
+    },
+    {
+      "pregunta": "¿Qué relación hay entre OAuth2 y OpenID Connect?",
+      "tipo": "termino_exacto",
+      "esperado": [
+        "security"
+      ],
+      "hibrido": {
+        "precision": 0.6,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "security#0",
+          "security#1",
+          "security#2",
+          "testing#2",
+          "dependencies#5"
+        ]
+      },
+      "bm25": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "security#0",
+          "security#1",
+          "testing#2",
+          "testing#0",
+          "testing#1"
+        ]
+      },
+      "vectorial": {
+        "precision": 0.4,
+        "recall": 1.0,
+        "rr": 1.0,
+        "techo_precision": 0.6,
+        "recuperados": [
+          "security#0",
+          "security#1",
+          "dependencies#5",
+          "cors#2",
+          "dependencies#4"
+        ]
+      }
+    }
+  ]
+}

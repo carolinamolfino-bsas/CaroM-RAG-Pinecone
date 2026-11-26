@@ -33,6 +33,7 @@ CaroM-RAG-Pinecone/
 ├── retriever.py           # 3. RAGSystem: EnsembleRetriever BM25 + Pinecone (también es CLI)
 ├── evaluate.py            # 4. Precision@5 / Recall@5 / MRR con el golden set
 ├── evals/golden_set.json  # 12 preguntas con su documento esperado
+├── ejemplos/evaluacion_pinecone.json   # reporte de la corrida real contra Pinecone
 ├── config.py · errores.py # configuración validada (.env) y excepciones
 ├── scripts/preparar_dataset.py   # regenera data/ desde el repo de FastAPI
 ├── tests/                 # 38 tests offline (Pinecone simulado en memoria)
@@ -141,9 +142,36 @@ Un fragmento recuperado es **relevante** si pertenece al documento esperado.
 
 El reporte compara **híbrido vs. BM25 vs. vectorial** y desglosa el Recall por tipo de pregunta. Así se ve qué aporta cada recuperador.
 
-### Resultados
+### Resultados (corrida real, 26/11/2026)
 
-> Pendiente: se completa con la corrida real contra Pinecone (`python evaluate.py --guardar ejemplos/evaluacion_pinecone.json`).
+Se corrió contra **Pinecone Serverless real**, en el plan gratuito Starter: índice `carom-rag-fastapi` (aws/us-east-1, 1024 dimensiones, coseno), namespace `fastapi-es` con **75 fragmentos** de 14 documentos y embeddings `llama-text-embed-v2`. El reporte completo, con los ids recuperados en cada pregunta, está en [`ejemplos/evaluacion_pinecone.json`](ejemplos/evaluacion_pinecone.json).
+
+| Modo | Recall@5 | Precision@5 | MRR | Techo P@5 | P relativa |
+|---|---|---|---|---|---|
+| **Híbrido (BM25 + vectorial)** | **1,00** | **0,65** | 0,88 | 0,83 | **0,78** |
+| BM25 solo | 1,00 | 0,47 | 0,90 | 0,83 | 0,56 |
+| Vectorial solo | 0,92 | 0,65 | 0,92 | 0,83 | 0,78 |
+
+Recall@5 por tipo de pregunta:
+
+| Tipo | Híbrido | BM25 | Vectorial |
+|---|---|---|---|
+| Término exacto (6) | 1,00 | 1,00 | 1,00 |
+| Paráfrasis (6) | 1,00 | 1,00 | 0,83 |
+
+**Lectura de los resultados:**
+
+- **El híbrido toma lo mejor de cada uno.** Tiene el Recall de BM25 (encuentra el documento en las 12 preguntas) y la Precision de la búsqueda vectorial (0,65, el 78 % del máximo posible).
+- **La búsqueda vectorial sola falló una pregunta.** En "¿Cómo indico que la operación creó un registro nuevo?" no recuperó `response-status-code`. BM25 sí lo encontró, y la fusión lo rescató. Es exactamente el caso para el que existe el recuperador híbrido.
+- **BM25 solo encuentra el documento pero trae más ruido.** Su Precision es 0,47: entre los 5 fragmentos aparecen más de otros documentos que comparten palabras.
+- **En MRR el híbrido queda apenas abajo** (0,88 contra 0,92 del vectorial). En algunas preguntas, un fragmento que BM25 rankea alto se adelanta en la fusión. Se puede ajustar con `PESO_BM25`; se dejó el valor neutro de 0,5 para no ajustar los pesos al mismo golden set con el que se evalúa.
+- **Un hallazgo:** `llama-text-embed-v2` también resolvió bien las preguntas con identificadores exactos (Recall 1,00). La ventaja de BM25 se vio en una paráfrasis, no en un término técnico.
+- **Techo P@5 = 0,83**, porque algunos documentos tienen menos de 5 fragmentos. Por eso la Precision@5 nunca podría llegar a 1,00 en todas las preguntas.
+
+**Otras verificaciones de la corrida real:**
+- `setup_index.py` creó el índice Serverless.
+- La primera ingesta subió 14 documentos (75 vectores). La segunda informó `Sin cambios (14)` y `Vectores subidos: 0`.
+- La búsqueda "¿Cómo envío un correo después de devolver la respuesta, sin hacer esperar al cliente?" devolvió `background-tasks.md` en el puesto 1, primero tanto en BM25 como en el ranking vectorial.
 
 ## Decisiones de diseño
 
